@@ -1,7 +1,6 @@
 from datetime import datetime
-from lib2to3.fixes.fix_asserts import NAMES
 from typing import Optional, List
-from pydantic import BaseModel, Field
+from pydantic import BaseModel,ConfigDict , Field
 
 # Клиенты
 class ClientCreate(BaseModel):
@@ -13,8 +12,7 @@ class ClientOut(BaseModel):
     name: str
     phone: str
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Тарифы
 class PlanOut(BaseModel):
@@ -24,8 +22,7 @@ class PlanOut(BaseModel):
     days: int
     price: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Абонементы
 class MembershipCreate(BaseModel):
@@ -38,8 +35,7 @@ class MembershipOut(BaseModel):
     end_date: datetime
     remaining_sessions: Optional[int]
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Клиент с активным абонементом
 class ClientDetail(BaseModel):
@@ -48,8 +44,7 @@ class ClientDetail(BaseModel):
     phone: str
     active_membership: Optional[MembershipOut] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Посещения
 class VisitOut(BaseModel):
@@ -57,5 +52,4 @@ class VisitOut(BaseModel):
     visit_date: datetime
     remaining_sessions: Optional[int] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
