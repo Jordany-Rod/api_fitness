@@ -181,4 +181,12 @@ def get_client_visits(client_id: int, db: Session = Depends(get_db)):
 
     return visits
 
+# поиск клиента по номеру телефона
+@app.get("/clients", response_model=ClientOut)
+def find_client_by_phone(phone: str, db: Session = Depends(get_db)):
+    client = db.query(Client).filter(Client.phone == phone).first()
+    if not client:
+        raise HTTPException(status_code=404, detail="Клиент не найден")
+    return client
+
 
